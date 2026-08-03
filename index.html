@@ -3,137 +3,417 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaming Portfolio</title>
+
+<title>Christian Bait-it | Gaming Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
 
 <style>
+
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Orbitron, sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
 }
 
 body{
-    background:#121212;
-    color:white;
-    line-height:1.6;
+background:#09090f;
+color:white;
+overflow-x:hidden;
 }
 
-header{
-    background:#1f1f1f;
-    text-align:center;
-    padding:40px;
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-2;
 }
 
-header h1{
-    font-size:40px;
-    color:#00ffcc;
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at top,#4f46e5 0%,transparent 45%),
+radial-gradient(circle at bottom,#00ffff33 0%,transparent 35%);
+z-index:-1;
 }
 
-header p{
-    margin-top:10px;
-    color:#cccccc;
+nav{
+
+position:fixed;
+top:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(10,10,15,.65);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:28px;
+font-weight:bold;
+color:#00ffff;
+text-shadow:0 0 12px cyan;
+
+}
+
+nav ul{
+
+display:flex;
+list-style:none;
+gap:25px;
+
+}
+
+nav ul li a{
+
+text-decoration:none;
+color:white;
+transition:.3s;
+
+}
+
+nav ul li a:hover{
+
+color:#00ffff;
+
+}
+
+.hero{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+
+}
+
+.hero-content{
+
+max-width:850px;
+
+}
+
+.hero h2{
+
+font-size:22px;
+letter-spacing:2px;
+color:#00ffff;
+
+}
+
+.hero h1{
+
+font-size:70px;
+margin:20px 0;
+line-height:1.1;
+text-shadow:0 0 20px #00ffff;
+
+}
+
+.typing{
+
+font-size:28px;
+color:#b388ff;
+height:40px;
+font-weight:600;
+
+}
+
+.hero p{
+
+margin:30px auto;
+font-size:18px;
+color:#d5d5d5;
+max-width:700px;
+line-height:1.8;
+
+}
+
+.btn{
+
+display:inline-block;
+padding:15px 35px;
+background:#00ffff;
+color:#000;
+font-weight:bold;
+border-radius:50px;
+text-decoration:none;
+transition:.4s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-5px);
+box-shadow:0 0 30px cyan;
+
 }
 
 section{
-    max-width:1000px;
-    margin:auto;
-    padding:40px 20px;
+
+padding:90px 8%;
+
 }
 
-h2{
-    color:#00ffcc;
-    margin-bottom:20px;
+.title{
+
+font-size:40px;
+text-align:center;
+margin-bottom:40px;
+color:#00ffff;
+text-shadow:0 0 15px cyan;
+
 }
 
-.skills{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
+.about{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+
 }
 
-.card{
-    background:#1f1f1f;
-    padding:20px;
-    border-radius:10px;
-    transition:.3s;
+.profile{
+
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+padding:35px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+
 }
 
-.card:hover{
-    transform:translateY(-5px);
-    background:#292929;
+.profile h3{
+
+font-size:28px;
+margin-bottom:15px;
+color:#00ffff;
+
 }
 
-footer{
-    text-align:center;
-    padding:20px;
-    background:#1f1f1f;
-    color:#888;
+.profile p{
+
+line-height:1.9;
+color:#ddd;
+
 }
+
+.info{
+
+display:grid;
+gap:20px;
+
+}
+
+.info-card{
+
+background:rgba(255,255,255,.05);
+padding:25px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,.08);
+transition:.35s;
+
+}
+
+.info-card:hover{
+
+transform:translateY(-8px);
+box-shadow:0 0 20px #00ffff66;
+
+}
+
+.info-card h4{
+
+color:#00ffff;
+margin-bottom:10px;
+
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:48px;
+}
+
+.about{
+
+grid-template-columns:1fr;
+
+}
+
+nav{
+
+flex-direction:column;
+gap:10px;
+
+}
+
+nav ul{
+
+flex-wrap:wrap;
+justify-content:center;
+
+}
+
+}
+
 </style>
 
 </head>
+
 <body>
 
-<header>
-    <h1>Christian Bait-it</h1>
-    <p>Gaming Content Creator | Video Editor | YouTube Assistant</p>
-</header>
+<canvas id="particles"></canvas>
 
-<section>
-    <h2>About Me</h2>
+<nav>
 
-    <p>
-        I am passionate about gaming and digital content creation. I enjoy
-        editing gaming videos, creating eye-catching thumbnails, and helping
-        YouTube creators grow their channels through creative designs and
-        effective content management.
-    </p>
+<div class="logo">Portfolio</div>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#expertise">Expertise</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h2>WELCOME TO MY PORTFOLIO</h2>
+
+<h1>Hi, I'm <br>Christian Bait-it</h1>
+
+<div class="typing">
+<span id="text"></span>
+</div>
+
+<p>
+
+I am a Grade 12 STEM student passionate about gaming,
+video editing, thumbnail designing and helping content creators
+build engaging YouTube channels through creativity and dedication.
+
+</p>
+
+<a href="#about" class="btn">Explore Portfolio</a>
+
+</div>
+
 </section>
 
-<section>
+<section id="about">
 
-<h2>My Specialties</h2>
+<h2 class="title">About Me</h2>
 
-<div class="skills">
+<div class="about">
+
+<div class="profile">
+
+<h3>Who Am I?</h3>
+
+<p>
+
+Hello! I'm <b>Christian Bait-it</b>, a Grade 12 STEM student from
+<b>[Your School Name]</b>.
+
+I enjoy editing gaming videos, designing eye-catching YouTube
+thumbnails, managing YouTube channels, and learning new digital
+skills.
+
+My goal is to become a skilled gaming editor and content creator
+who produces high-quality videos that entertain audiences.
+
+</p>
+
+</div>
+
+<div class="info">
+
+<div class="info-card">
+<h4>🎓 Education</h4>
+<p>Grade 12 STEM Student</p>
+</div>
+
+<div class="info-card">
+<h4>🏫 School</h4>
+<p>[Your School Name]</p>
+</div>
+
+<div class="info-card">
+<h4>🎮 Interest</h4>
+<p>Gaming, Editing, YouTube, Graphic Design</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========= CONTINUE WITH PART 2 ========= --><section id="expertise">
+
+<h2 class="title">My Expertise</h2>
+
+<div class="cards">
 
 <div class="card">
 <h3>🎮 Gaming Video Editor</h3>
 <p>
-Edit gaming videos with smooth transitions, effects,
-captions, and engaging gameplay highlights.
+Create engaging gameplay videos with smooth cuts,
+transitions, subtitles, sound effects and cinematic highlights.
 </p>
 </div>
 
 <div class="card">
 <h3>🖼️ Thumbnail Designer</h3>
 <p>
-Design attractive YouTube thumbnails that increase
-click-through rates and audience engagement.
+Design attractive YouTube thumbnails using creative layouts,
+colors and gaming-inspired graphics.
 </p>
 </div>
 
 <div class="card">
 <h3>📺 YouTube Channel Manager</h3>
 <p>
-Manage uploads, optimize titles and descriptions,
-organize playlists, and monitor channel performance.
+Manage uploads, playlists, titles, descriptions,
+SEO optimization and channel organization.
 </p>
 </div>
 
 <div class="card">
 <h3>🎬 Content Creator Assistant</h3>
 <p>
-Support YouTubers by editing videos, planning content,
-organizing files, and improving workflow.
+Help creators by editing videos, organizing files,
+planning content and improving workflow.
 </p>
 </div>
 
 <div class="card">
-<h3>📱 Social Media & Gaming Content Manager</h3>
+<h3>📱 Social Media Manager</h3>
 <p>
-Create and manage gaming-related posts for YouTube,
-Facebook, TikTok, and other social media platforms.
+Create gaming content for YouTube Shorts,
+Facebook, TikTok and other platforms.
 </p>
 </div>
 
@@ -141,37 +421,367 @@ Facebook, TikTok, and other social media platforms.
 
 </section>
 
-<section>
+<section id="skills">
 
-<h2>Skills</h2>
+<h2 class="title">Skills</h2>
 
-<ul>
-<li>Video Editing</li>
-<li>Thumbnail Design</li>
-<li>Gaming Content Creation</li>
-<li>YouTube Channel Management</li>
-<li>Basic Graphic Design</li>
-<li>Social Media Management</li>
-<li>CapCut Editing</li>
-<li>Canva Design</li>
-</ul>
+<div class="skill">
+
+<div class="skill-name">
+<span>Video Editing</span>
+<span>90%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:90%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Thumbnail Design</span>
+<span>95%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>CapCut</span>
+<span>95%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Canva</span>
+<span>90%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:90%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Gaming Knowledge</span>
+<span>95%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Communication</span>
+<span>80%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:80%"></div>
+</div>
+
+</div>
 
 </section>
 
-<section>
+<section id="contact">
 
-<h2>Contact</h2>
+<h2 class="title">Contact Me</h2>
 
-<p>Email: yourname@email.com</p>
-<p>GitHub: github.com/yourusername</p>
+<div class="contact-box">
+
+<div class="contact-card">
+<h3>📧 Email</h3>
+<p>your@email.com</p>
+</div>
+
+<div class="contact-card">
+<h3>📱 Phone</h3>
+<p>+63 XXX XXX XXXX</p>
+</div>
+
+<div class="contact-card">
+<h3>💻 GitHub</h3>
+<p>github.com/yourusername</p>
+</div>
+
+</div>
 
 </section>
 
 <footer>
 
-<p>© 2026 Christian Bait-it | Gaming Portfolio</p>
+<h3>Christian Bait-it</h3>
+
+<p>
+Gaming Editor • Thumbnail Designer • YouTube Assistant
+</p>
+
+<p style="margin-top:15px;color:#aaa;">
+© 2026 All Rights Reserved
+</p>
 
 </footer>
+
+<style>
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+padding:25px;
+border-radius:18px;
+backdrop-filter:blur(10px);
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+box-shadow:0 0 20px cyan;
+
+}
+
+.card h3{
+
+color:#00ffff;
+margin-bottom:15px;
+
+}
+
+.skill{
+
+margin:30px auto;
+max-width:700px;
+
+}
+
+.skill-name{
+
+display:flex;
+justify-content:space-between;
+margin-bottom:8px;
+
+}
+
+.bar{
+
+height:14px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+
+}
+
+.fill{
+
+height:100%;
+background:linear-gradient(90deg,#00ffff,#7c3aed);
+box-shadow:0 0 15px cyan;
+animation:grow 2s;
+
+}
+
+@keyframes grow{
+
+from{
+width:0;
+}
+
+}
+
+.contact-box{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+
+}
+
+.contact-card{
+
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:18px;
+text-align:center;
+transition:.35s;
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.contact-card:hover{
+
+transform:translateY(-10px);
+box-shadow:0 0 20px cyan;
+
+}
+
+.contact-card h3{
+
+margin-bottom:15px;
+color:#00ffff;
+
+}
+
+footer{
+
+padding:50px;
+text-align:center;
+background:#07070d;
+border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+</style>
+
+<!-- ========= CONTINUE WITH PART 3 ========= --><script>
+
+// ===== Typing Animation =====
+
+const words = [
+"Gaming Video Editor",
+"Thumbnail Designer",
+"YouTube Channel Manager",
+"Content Creator Assistant",
+"Gaming Content Creator"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+const text = document.getElementById("text");
+
+function type(){
+
+let current = words[wordIndex];
+
+if(!deleting){
+
+text.textContent = current.substring(0,charIndex++);
+if(charIndex > current.length){
+
+deleting = true;
+
+setTimeout(type,1200);
+return;
+
+}
+
+}else{
+
+text.textContent = current.substring(0,charIndex--);
+
+if(charIndex < 0){
+
+deleting = false;
+wordIndex++;
+
+if(wordIndex >= words.length){
+
+wordIndex = 0;
+
+}
+
+}
+
+}
+
+setTimeout(type,deleting ? 40 : 90);
+
+}
+
+type();
+
+
+// ===== Moving Particle Background =====
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+const particles=[];
+
+for(let i=0;i<90;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:(Math.random()-0.5)*0.7,
+dy:(Math.random()-0.5)*0.7
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(0,255,255,.8)";
+ctx.fill();
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
 
 </body>
 </html>
